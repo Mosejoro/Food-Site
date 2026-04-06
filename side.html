@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mabelline - Modern Beauty</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .container {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+      }
+
+      /* Background images */
+      .background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 1;
+        transition: opacity 0.8s ease-in-out;
+        z-index: -1;
+      }
+
+      .background.hidden {
+        opacity: 0;
+      }
+
+      /* Navigation */
+      nav {
+        position: relative;
+        z-index: 50;
+        padding: 20px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        backdrop-filter: blur(8px);
+        /* background: rgba(0, 0, 0, 0.3); */
+      }
+
+      .nav-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 12px 30px;
+        border-radius: 50px;
+      }
+
+      .logo {
+        font-size: 10px;
+        font-weight: 700;
+        color: white;
+        white-space: nowrap;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 40px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 5px;
+        transition: opacity 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        opacity: 0.7;
+      }
+
+      .nav-icons {
+        display: flex;
+        gap: 12px;
+      }
+
+      .icon-btn {
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        background: white;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        transition: transform 0.3s ease;
+      }
+
+      .icon-btn:hover {
+        transform: scale(1.1);
+      }
+
+      /* Main content */
+      .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 60px 40px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .title {
+        font-size: 80px;
+        font-weight: 900;
+        color: transparent;
+        -webkit-text-stroke: 3px #ff9a56;
+        background-color: black;
+        margin: 20px 0 40px 0;
+        animation: fadeInScale 1s ease-out 0.3s both;
+        line-height: 1;
+      }
+
+      @keyframes fadeInScale {
+        from {
+          opacity: 0;
+          transform: scale(0.85);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .subtitle {
+        font-size: 28px;
+        color: white;
+        margin-bottom: 30px;
+        animation: fadeInUp 1s ease-out 0.5s both;
+        text-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+        max-width: 600px;
+      }
+
+      .description {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.6;
+        max-width: 550px;
+        animation: fadeInUp 1s ease-out 0.7s both;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(25px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Toggle button */
+      .toggle-btn {
+        position: fixed;
+        bottom: 40px;
+        right: 40px;
+        background: white;
+        color: #333;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 50px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        z-index: 100;
+      }
+
+      .toggle-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 28px rgba(0, 0, 0, 0.4);
+      }
+
+      .toggle-btn:active {
+        transform: translateY(-1px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div
+        class="background"
+        id="bg1"
+        style="background-image: url(ma1.jpeg)"
+      ></div>
+      <div
+        class="background hidden"
+        id="bg2"
+        style="background-image: url(ma2.jpeg)"
+      ></div>
+
+      <nav>
+        <div class="nav-container">
+          <div class="logo">Mabelline</div>
+          <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#shop">Shop</a></li>
+          </ul>
+          <div class="nav-icons">
+            <button class="icon-btn">
+              <img
+                width="16"
+                height="16"
+                src="https://img.icons8.com/parakeet-line/48/search.png"
+                alt="search"
+              />
+            </button>
+            <button class="icon-btn">
+              <img
+                width="16"
+                height="16"
+                src="https://img.icons8.com/sf-black-filled/64/shopping-cart.png"
+                alt="shopping-cart"
+              />
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="main-content">
+        <h1 class="title">Mabelline</h1>
+        <p class="subtitle">Modern beauty for bold expressions</p>
+        <p class="description">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip ex ea commodo consequat.
+        </p>
+      </div>
+    </div>
+
+    <button class="toggle-btn" id="toggleBtn">Switch Theme</button>
+
+    <script>
+      let isFirstBg = true;
+
+      const toggleBtn = document.getElementById("toggleBtn");
+      const bg1 = document.getElementById("bg1");
+      const bg2 = document.getElementById("bg2");
+
+      toggleBtn.addEventListener("click", () => {
+        if (isFirstBg) {
+          bg1.classList.add("hidden");
+          bg2.classList.remove("hidden");
+          toggleBtn.textContent = "Next Theme";
+        } else {
+          bg1.classList.remove("hidden");
+          bg2.classList.add("hidden");
+          toggleBtn.textContent = "Next Theme";
+        }
+        isFirstBg = !isFirstBg;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Savour — Restaurant Ordering</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ========== HOME PAGE ========== -->
+    <div class="page active" id="page-home">
+      <div class="page-body">
+        <!-- Greeting -->
+        <div class="greeting-bar">
+          <div>
+            <div class="greeting-sub">Good afternoon,</div>
+            <div class="greeting-name">Welcome back</div>
+          </div>
+          <div class="avatar">
+            <img
+              src="https://img.icons8.com/fluency-systems-regular/48/user.png"
+              alt="user"
+            />
+          </div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-wrap">
+          <div class="search-bar">
+            <img
+              src="https://img.icons8.com/fluency-systems-regular/48/search.png"
+              alt="search"
+            />
+            <input
+              type="text"
+              placeholder="Search meals, bakery, drinks..."
+              id="search-input"
+              oninput="handleSearch(this.value)"
+            />
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="section-header">
+          <div class="section-title">Categories</div>
+        </div>
+        <div class="category-row">
+          <div class="cat-chip" onclick="goToMenuTab('meals', this)">
+            <img
+              width="50"
+              height="50"
+              src="https://img.icons8.com/external-basicons-line-edtgraphics/50/ff3d6b/external-Meal-dishes-basicons-line-edtgraphics.png"
+              alt="external-Meal-dishes-basicons-line-edtgraphics"
+            />
+            Meals
+          </div>
+          <div class="cat-chip" onclick="goToMenuTab('drinks', this)">
+            <img
+              width="64"
+              height="64"
+              src="https://img.icons8.com/glyph-neue/64/ff3d6b/cocktail.png"
+              alt="cocktail"
+            />
+            Drinks
+          </div>
+          <div class="cat-chip" onclick="goToMenuTab('snacks', this)">
+            <img
+              width="64"
+              height="64"
+              src="https://img.icons8.com/external-others-iconmarket/64/ff3d6b/external-chips-chinese-new-year-others-iconmarket-3.png"
+              alt="external-chips-chinese-new-year-others-iconmarket-3"
+            />
+            Snacks
+          </div>
+          <div class="cat-chip" onclick="showPage('page-bakery')">
+            <img
+              width="48"
+              height="48"
+              src="https://img.icons8.com/pulsar-line/48/ff3d6b/easter-cake.png"
+              alt="easter-cake"
+            />
+            Bakery
+          </div>
+          <div class="cat-chip" onclick="goToMenuTab('specials', this)">
+            <img
+              width="48"
+              height="48"
+              src="https://img.icons8.com/pulsar-line/48/ff3d6b/star.png"
+              alt="star"
+            />
+            Specials
+          </div>
+        </div>
+
+        <!-- Promo Banners -->
+        <div class="section-header">
+          <div class="section-title">Offers</div>
+          <div class="see-all">View all</div>
+        </div>
+        <div class="promo-scroll">
+          <div class="promo-card">
+            <div class="promo-label">Limited time</div>
+            <div class="promo-title">Get 30% off<br />your first order</div>
+            <div class="promo-sub">Use code: SAVOUR30</div>
+            <div class="promo-btn">Order now</div>
+          </div>
+          <div class="promo-card alt">
+            <div class="promo-label">Free delivery</div>
+            <div class="promo-title">Orders above<br />₦5,000</div>
+            <div class="promo-sub">Today only</div>
+            <div class="promo-btn">Explore menu</div>
+          </div>
+        </div>
+
+        <!-- Recommended -->
+        <div class="section-header">
+          <div class="section-title">Recommended</div>
+          <div class="see-all" onclick="navTo('menu')">See all</div>
+        </div>
+        <div class="food-scroll" id="recommended-row"></div>
+
+        <!-- Best Sellers -->
+        <div class="section-header">
+          <div class="section-title">Best Sellers</div>
+          <div class="see-all" onclick="navTo('menu')">See all</div>
+        </div>
+        <div class="food-grid" id="bestseller-grid"></div>
+        <div style="height: 20px"></div>
+      </div>
+
+      <!-- Bottom Nav -->
+      <nav class="bottom-nav">
+        <div class="nav-item active" onclick="navTo('home')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/parakeet-filled/48/ff3d6b/home.png"
+            alt="home"
+          />
+          <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="navTo('menu')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/restaurant-menu.png"
+            alt="restaurant-menu"
+          />
+          <span>Menu</span>
+        </div>
+        <div class="nav-item" onclick="navTo('orders')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/order-completed.png"
+            alt="order-completed"
+          />
+          <span>Orders</span>
+        </div>
+        <div class="nav-item" onclick="navTo('cart')">
+          <img
+            width="30"
+            height="30"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/add-shopping-cart.png"
+            alt="add-shopping-cart"
+          />
+          <span>Cart</span>
+          <div class="badge" id="cart-badge" style="display: none">0</div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ========== MENU PAGE ========== -->
+    <div class="page" id="page-menu">
+      <div class="top-bar">
+        <div class="top-bar-title">Menu</div>
+        <button class="icon-btn" onclick="navTo('cart')">
+          <img
+            width="20"
+            height="20"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/add-shopping-cart.png"
+            alt="add-shopping-cart"
+          />
+          <div class="badge" id="menu-cart-badge" style="display: none">0</div>
+        </button>
+      </div>
+      <div class="page-body">
+        <div class="sticky-tabs" id="menu-tabs">
+          <button class="tab-btn active" onclick="switchMenuTab('meals', this)">
+            Meals
+          </button>
+          <button class="tab-btn" onclick="switchMenuTab('drinks', this)">
+            Drinks
+          </button>
+          <button class="tab-btn" onclick="switchMenuTab('snacks', this)">
+            Snacks
+          </button>
+          <button class="tab-btn" onclick="switchMenuTab('bakery-tab', this)">
+            Bakery
+          </button>
+          <button class="tab-btn" onclick="switchMenuTab('specials', this)">
+            Specials
+          </button>
+        </div>
+        <div class="filter-row">
+          <div class="filter-chip active" onclick="toggleFilter(this)">
+            <img
+              src="https://img.icons8.com/fluency-systems-regular/48/fire-element.png"
+              alt="popular"
+            />
+            Popular
+          </div>
+          <div class="filter-chip" onclick="toggleFilter(this)">
+            <img
+              src="https://img.icons8.com/fluency-systems-regular/48/price-tag.png"
+              alt="price"
+            />
+            Low Price
+          </div>
+          <div class="filter-chip" onclick="toggleFilter(this)">
+            <img
+              src="https://img.icons8.com/fluency-systems-regular/48/delivery.png"
+              alt="fast"
+            />
+            Fast Delivery
+          </div>
+          <div class="filter-chip" onclick="toggleFilter(this)">
+            <img
+              src="https://img.icons8.com/fluency-systems-regular/48/star.png"
+              alt="rating"
+            />
+            Top Rated
+          </div>
+        </div>
+        <div class="food-list" id="menu-list"></div>
+        <div style="height: 20px"></div>
+      </div>
+      <nav class="bottom-nav">
+        <div class="nav-item" onclick="navTo('home')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/parakeet-filled/48/ff3d6b/home.png"
+            alt="home"
+          />
+          <span>Home</span>
+        </div>
+        <div class="nav-item active" onclick="navTo('menu')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/restaurant-menu.png"
+            alt="restaurant-menu"
+          />
+          <span>Menu</span>
+        </div>
+        <div class="nav-item" onclick="navTo('orders')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/order-completed.png"
+            alt="order-completed"
+          />
+          <span>Orders</span>
+        </div>
+        <div class="nav-item" onclick="navTo('cart')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/add-shopping-cart.png"
+            alt="add-shopping-cart"
+          />
+          <span>Cart</span>
+          <div class="badge" id="menu-cart-badge2" style="display: none">0</div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ========== FOOD DETAIL PAGE ========== -->
+    <div class="page" id="page-detail">
+      <div style="position: relative">
+        <img class="detail-hero" id="detail-img" src="" alt="" />
+        <button
+          class="top-bar-back"
+          onclick="goBack()"
+          style="
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(255, 255, 255, 0.9);
+          "
+        >
+          <img
+            src="https://img.icons8.com/fluency-systems-regular/48/back.png"
+            alt="back"
+          />
+        </button>
+        <button
+          class="icon-btn"
+          onclick="navTo('cart')"
+          style="
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.9);
+          "
+        >
+          <img
+            width="20"
+            height="20"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/add-shopping-cart.png"
+            alt="add-shopping-cart"
+          />
+        </button>
+      </div>
+      <div class="page-body">
+        <div class="detail-body">
+          <div id="detail-name" class="detail-name"></div>
+          <div class="detail-meta">
+            <div class="detail-rating">
+              <img
+                src="https://img.icons8.com/fluency-systems-filled/48/star.png"
+                alt="star"
+                style="
+                  filter: invert(72%) sepia(87%) saturate(450%)
+                    hue-rotate(354deg);
+                "
+              />
+              <span id="detail-rating">4.8</span>
+              <span style="color: var(--gray); font-weight: 400">(120)</span>
+            </div>
+            <div class="detail-time">
+              <img
+                src="https://img.icons8.com/fluency-systems-regular/48/clock.png"
+                alt="time"
+              />
+              <span id="detail-time">20 – 30 min</span>
+            </div>
+          </div>
+          <div id="detail-price" class="detail-price"></div>
+
+          <!-- Size -->
+          <div class="option-section">
+            <div class="option-label">Size</div>
+            <div class="option-chips" id="size-chips">
+              <div
+                class="option-chip selected"
+                onclick="selectChip(this, 'size')"
+              >
+                Regular
+              </div>
+              <div class="option-chip" onclick="selectChip(this, 'size')">
+                Large
+              </div>
+              <div class="option-chip" onclick="selectChip(this, 'size')">
+                Extra Large
+              </div>
+            </div>
+          </div>
+
+          <!-- Add-ons -->
+          <div class="option-section">
+            <div class="option-label">Add-ons</div>
+            <div class="addon-list">
+              <div class="addon-item" onclick="toggleAddon(this, 500)">
+                <div>
+                  <div class="addon-name">Extra Protein</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <div class="addon-price">+₦500</div>
+                  <div class="addon-check">
+                    <img
+                      src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="addon-item" onclick="toggleAddon(this, 300)">
+                <div>
+                  <div class="addon-name">Extra Sauce</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <div class="addon-price">+₦300</div>
+                  <div class="addon-check">
+                    <img
+                      src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="addon-item" onclick="toggleAddon(this, 400)">
+                <div>
+                  <div class="addon-name">Side Salad</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <div class="addon-price">+₦400</div>
+                  <div class="addon-check">
+                    <img
+                      src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="option-section">
+            <div class="option-label">Special Instructions</div>
+            <textarea
+              class="notes-field"
+              rows="3"
+              placeholder='E.g. "No pepper, extra spicy, well done"'
+            ></textarea>
+          </div>
+
+          <!-- Qty -->
+          <div class="qty-row">
+            <div class="qty-label">Quantity</div>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <div class="qty-num" id="detail-qty">1</div>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-price" id="detail-total">₦0</div>
+        <button class="btn-primary" onclick="addCurrentToCart()">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- ========== BAKERY PAGE ========== -->
+    <div class="page" id="page-bakery">
+      <div class="top-bar">
+        <button class="top-bar-back" onclick="navTo('home')">
+          <img
+            src="https://img.icons8.com/fluency-systems-regular/48/back.png"
+            alt="back"
+          />
+        </button>
+        <div class="top-bar-title">Custom Cake Order</div>
+        <div style="width: 38px"></div>
+      </div>
+      <div class="page-body">
+        <!-- Step indicator -->
+        <div class="step-indicator" id="step-indicator">
+          <div class="step-dot active"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+        </div>
+        <div class="step-label" id="step-label">
+          Step <span>1</span> of 6: Cake Type
+        </div>
+
+        <!-- Step 1: Cake Type -->
+        <div class="step-panel active" id="step-1">
+          <div class="option-label">Choose cake type</div>
+          <div style="height: 10px"></div>
+          <div class="addon-list">
+            <div
+              class="addon-item"
+              onclick="selectBakeryOpt(this, 'cakeType', 'Birthday Cake', 8000)"
+            >
+              <div class="addon-name">Birthday Cake</div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div class="addon-price">from ₦8,000</div>
+                <div class="addon-check">
+                  <img
+                    src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                  />
+                </div>
+              </div>
+            </div>
+            <div
+              class="addon-item"
+              onclick="selectBakeryOpt(this, 'cakeType', 'Wedding Cake', 25000)"
+            >
+              <div class="addon-name">Wedding Cake</div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div class="addon-price">from ₦25,000</div>
+                <div class="addon-check">
+                  <img
+                    src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                  />
+                </div>
+              </div>
+            </div>
+            <div
+              class="addon-item"
+              onclick="
+                selectBakeryOpt(this, 'cakeType', 'Anniversary Cake', 12000)
+              "
+            >
+              <div class="addon-name">Anniversary Cake</div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div class="addon-price">from ₦12,000</div>
+                <div class="addon-check">
+                  <img
+                    src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                  />
+                </div>
+              </div>
+            </div>
+            <div
+              class="addon-item"
+              onclick="
+                selectBakeryOpt(this, 'cakeType', 'Custom Design', 15000)
+              "
+            >
+              <div class="addon-name">Custom Design</div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div class="addon-price">from ₦15,000</div>
+                <div class="addon-check">
+                  <img
+                    src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Size -->
+        <div class="step-panel" id="step-2">
+          <div class="option-label">Choose size</div>
+          <div style="height: 10px"></div>
+          <div class="addon-list">
+            <div
+              class="addon-item"
+              onclick="selectBakeryOpt(this, 'size', 'Small (5)', 0)"
+            >
+              <div class="addon-name">Small (5")</div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div class="addon-price">Serves 8</div>
+                <div class="addon-check">
+                  <img
+                    src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                  />
+                </div>
+              </div>
+            </div>
+            <div
+              class="addon-item"
+              onclick="selectBakeryOpt(this, 'size', 'Medium (8)', 3000)"
+            >
+              <div class="addon-name">Medium (8")</div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div class="addon-price">+₦3,000 · Serves 15</div>
+                <div class="addon-check">
+                  <img
+                    src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                  />
+                </div>
+              </div>
+            </div>
+            <div
+              class="addon-item"
+              onclick="selectBakeryOpt(this, 'size', 'Large (10)', 6000)"
+            >
+              <div class="addon-name">Large (10")</div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div class="addon-price">+₦6,000 · Serves 25</div>
+                <div class="addon-check">
+                  <img
+                    src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                  />
+                </div>
+              </div>
+            </div>
+            <div
+              class="addon-item"
+              onclick="selectBakeryOpt(this, 'size', 'Tiered', 12000)"
+            >
+              <div class="addon-name">Tiered</div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div class="addon-price">+₦12,000 · Serves 50+</div>
+                <div class="addon-check">
+                  <img
+                    src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Flavor -->
+        <div class="step-panel" id="step-3">
+          <div class="option-label">Choose flavor</div>
+          <div style="height: 10px"></div>
+          <div class="option-chips" style="gap: 10px; flex-direction: column">
+            <div
+              class="option-chip"
+              style="border-radius: 12px"
+              onclick="selectBakeryFlavor(this, 'Vanilla')"
+            >
+              Vanilla Classic
+            </div>
+            <div
+              class="option-chip"
+              style="border-radius: 12px"
+              onclick="selectBakeryFlavor(this, 'Chocolate')"
+            >
+              Rich Chocolate
+            </div>
+            <div
+              class="option-chip"
+              style="border-radius: 12px"
+              onclick="selectBakeryFlavor(this, 'Red Velvet')"
+            >
+              Red Velvet
+            </div>
+            <div
+              class="option-chip"
+              style="border-radius: 12px"
+              onclick="selectBakeryFlavor(this, 'Lemon')"
+            >
+              Lemon Zest
+            </div>
+            <div
+              class="option-chip"
+              style="border-radius: 12px"
+              onclick="selectBakeryFlavor(this, 'Carrot')"
+            >
+              Carrot Spice
+            </div>
+            <div
+              class="option-chip"
+              style="border-radius: 12px"
+              onclick="selectBakeryFlavor(this, 'Strawberry')"
+            >
+              Strawberry
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Extras -->
+        <div class="step-panel" id="step-4">
+          <div class="option-label">Extras & Toppings</div>
+          <div style="height: 10px"></div>
+          <div class="addon-list">
+            <div class="addon-item" onclick="toggleBakeryExtra(this, 1500)">
+              <div class="addon-name">Fresh Fruits</div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div class="addon-price">+₦1,500</div>
+                <div class="addon-check">
+                  <img
+                    src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="addon-item" onclick="toggleBakeryExtra(this, 1000)">
+              <div class="addon-name">Whipped Cream Rosettes</div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div class="addon-price">+₦1,000</div>
+                <div class="addon-check">
+                  <img
+                    src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="addon-item" onclick="toggleBakeryExtra(this, 2000)">
+              <div class="addon-name">Gold Drip Glaze</div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div class="addon-price">+₦2,000</div>
+                <div class="addon-check">
+                  <img
+                    src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="addon-item" onclick="toggleBakeryExtra(this, 2500)">
+              <div class="addon-name">Edible Flowers</div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div class="addon-price">+₦2,500</div>
+                <div class="addon-check">
+                  <img
+                    src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5: Message -->
+        <div class="step-panel" id="step-5">
+          <div class="option-label">Message on Cake</div>
+          <div style="height: 10px"></div>
+          <textarea
+            class="notes-field"
+            rows="4"
+            id="cake-message"
+            placeholder='E.g. "Happy 30th Birthday, Sarah! With love"'
+          ></textarea>
+          <div style="height: 12px"></div>
+          <div style="font-size: 12px; color: var(--gray)">
+            Maximum 60 characters. Leave empty to skip.
+          </div>
+        </div>
+
+        <!-- Step 6: Upload Reference -->
+        <div class="step-panel" id="step-6">
+          <div class="option-label">Design Reference (Optional)</div>
+          <div style="height: 10px"></div>
+          <label class="upload-area" for="design-upload">
+            <img
+              src="https://img.icons8.com/fluency-systems-regular/48/image.png"
+              alt="upload"
+            />
+            <p>Tap to upload a design reference</p>
+            <p style="font-size: 11px; margin-top: 4px">JPG, PNG up to 10MB</p>
+            <input
+              type="file"
+              id="design-upload"
+              accept="image/*"
+              onchange="handleDesignUpload(this)"
+            />
+          </label>
+          <div id="upload-preview" style="display: none; margin-top: 12px">
+            <img
+              id="upload-img"
+              style="
+                width: 100%;
+                border-radius: 14px;
+                max-height: 200px;
+                object-fit: cover;
+              "
+            />
+          </div>
+          <div style="height: 16px"></div>
+          <div class="option-label">Any additional notes?</div>
+          <div style="height: 8px"></div>
+          <textarea
+            class="notes-field"
+            rows="3"
+            placeholder="Describe your vision, colors, theme..."
+          ></textarea>
+        </div>
+
+        <!-- Live Price -->
+        <div class="live-price">
+          <div class="live-price-label">Current total</div>
+          <div class="live-price-val" id="bakery-price">₦0</div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="step-nav">
+          <button
+            class="btn-secondary"
+            onclick="bakeryPrev()"
+            id="bakery-prev-btn"
+            style="display: none"
+          >
+            Back
+          </button>
+          <button class="btn-full" onclick="bakeryNext()" id="bakery-next-btn">
+            Continue
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== CART PAGE ========== -->
+    <div class="page" id="page-cart">
+      <div class="top-bar">
+        <div class="top-bar-title">My Cart</div>
+        <div style="font-size: 13px; color: var(--gray)" id="cart-count-label">
+          0 items
+        </div>
+      </div>
+      <div class="page-body">
+        <div id="cart-empty" class="empty-state">
+          <img
+            width="60"
+            height="60"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/add-shopping-cart.png"
+            alt="add-shopping-cart"
+          />
+          <h3>Your cart is empty</h3>
+          <p>Add items from the menu to get started</p>
+          <div style="height: 20px"></div>
+          <button
+            class="btn-full"
+            style="max-width: 200px"
+            onclick="navTo('menu')"
+          >
+            Browse Menu
+          </button>
+        </div>
+        <div id="cart-items"></div>
+        <div id="cart-summary" style="display: none">
+          <div class="summary-card">
+            <div class="summary-row">
+              <div class="label">Subtotal</div>
+              <div class="val" id="cart-subtotal">₦0</div>
+            </div>
+            <div class="summary-row">
+              <div class="label">Delivery fee</div>
+              <div class="val" id="cart-delivery">₦500</div>
+            </div>
+            <div class="summary-row total">
+              <div class="label">Total</div>
+              <div class="val" id="cart-total">₦0</div>
+            </div>
+          </div>
+          <div style="padding: 0 20px 100px">
+            <button class="btn-full" onclick="showPage('page-delivery')">
+              Proceed to Checkout
+            </button>
+          </div>
+        </div>
+      </div>
+      <nav class="bottom-nav">
+        <div class="nav-item" onclick="navTo('home')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/parakeet-filled/48/ff3d6b/home.png"
+            alt="home"
+          />
+          <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="navTo('menu')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/restaurant-menu.png"
+            alt="restaurant-menu"
+          />
+          <span>Menu</span>
+        </div>
+        <div class="nav-item" onclick="navTo('orders')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/order-completed.png"
+            alt="order-completed"
+          />
+          <span>Orders</span>
+        </div>
+        <div class="nav-item active" onclick="navTo('cart')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/add-shopping-cart.png"
+            alt="add-shopping-cart"
+          />
+          <span>Cart</span>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ========== DELIVERY PAGE ========== -->
+    <div class="page" id="page-delivery">
+      <div class="top-bar">
+        <button class="top-bar-back" onclick="showPage('page-cart')">
+          <img
+            src="https://img.icons8.com/fluency-systems-regular/48/back.png"
+            alt="back"
+          />
+        </button>
+        <div class="top-bar-title">Delivery Details</div>
+        <div style="width: 38px"></div>
+      </div>
+      <div class="page-body">
+        <div class="toggle-wrap">
+          <div
+            class="toggle-opt active"
+            onclick="setDeliveryMode('delivery', this)"
+            id="mode-delivery"
+          >
+            <img
+              width="20"
+              height="20"
+              src="https://img.icons8.com/sf-black/64/ff3d6b/delivery.png"
+              alt="delivery"
+            />
+            Delivery
+          </div>
+          <div
+            class="toggle-opt"
+            onclick="setDeliveryMode('pickup', this)"
+            id="mode-pickup"
+          >
+            <img
+              width="20"
+              height="20"
+              src="https://img.icons8.com/ios-filled/50/ff3d6b/address--v1.png"
+              alt="address--v1"
+            />
+            Pickup
+          </div>
+        </div>
+
+        <div id="delivery-fields">
+          <div class="form-field">
+            <label>Full Name</label>
+            <input
+              class="form-input"
+              type="text"
+              placeholder="Enter your full name"
+            />
+          </div>
+          <div class="form-field">
+            <label>Phone Number</label>
+            <input class="form-input" type="tel" placeholder="08XX XXX XXXX" />
+          </div>
+          <div class="form-field">
+            <label>Delivery Address</label>
+            <input
+              class="form-input"
+              type="text"
+              placeholder="House number, street, area"
+            />
+          </div>
+          <div class="form-field">
+            <label>City / LGA</label>
+            <input
+              class="form-input"
+              type="text"
+              placeholder="E.g. Wuse II, Abuja"
+            />
+          </div>
+          <div class="form-field">
+            <label>Landmark (Optional)</label>
+            <input
+              class="form-input"
+              type="text"
+              placeholder="E.g. Beside Shoprite"
+            />
+          </div>
+        </div>
+
+        <div id="pickup-fields" style="display: none">
+          <div class="form-field">
+            <label>Full Name</label>
+            <input
+              class="form-input"
+              type="text"
+              placeholder="Enter your full name"
+            />
+          </div>
+          <div class="form-field">
+            <label>Phone Number</label>
+            <input class="form-input" type="tel" placeholder="08XX XXX XXXX" />
+          </div>
+          <div
+            style="
+              margin: 0 20px 16px;
+              background: var(--gray-light);
+              border-radius: var(--radius-sm);
+              padding: 16px;
+            "
+          >
+            <div
+              style="
+                font-size: 12px;
+                color: var(--gray);
+                margin-bottom: 6px;
+                font-weight: 600;
+              "
+            >
+              PICKUP LOCATION
+            </div>
+            <div style="font-size: 14px; font-weight: 600">
+              Savour Restaurant
+            </div>
+            <div style="font-size: 13px; color: var(--gray); margin-top: 2px">
+              12 Aminu Kano Crescent, Wuse II, Abuja
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <div class="ic-label">Delivery Fee</div>
+            <div class="ic-val pink" id="delivery-fee-display">₦500</div>
+          </div>
+          <div>
+            <div class="ic-label">Estimated Time</div>
+            <div class="ic-val" id="delivery-eta">30 – 45 min</div>
+          </div>
+        </div>
+
+        <div style="padding: 0 20px 100px">
+          <button class="btn-full" onclick="showPage('page-payment')">
+            Continue to Payment
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== PAYMENT PAGE ========== -->
+    <div class="page" id="page-payment">
+      <div class="top-bar">
+        <button class="top-bar-back" onclick="showPage('page-delivery')">
+          <img
+            src="https://img.icons8.com/fluency-systems-regular/48/back.png"
+            alt="back"
+          />
+        </button>
+        <div class="top-bar-title">Payment</div>
+        <div style="width: 38px"></div>
+      </div>
+      <div class="page-body">
+        <div style="padding: 20px 20px 12px">
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: var(--gray);
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+              margin-bottom: 12px;
+            "
+          >
+            Payment Method
+          </div>
+        </div>
+
+        <div class="payment-method selected" onclick="selectPayment(this)">
+          <div class="radio"></div>
+          <img
+            width="25"
+            height="25"
+            class="method-icon"
+            src="https://img.icons8.com/external-sbts2018-outline-sbts2018/58/ff3d6b/external-bank-transfer-payment-1-sbts2018-outline-sbts2018.png"
+            alt="external-bank-transfer-payment-1-sbts2018-outline-sbts2018"
+          />
+          <div class="method-info">
+            <div class="method-name">Bank Transfer</div>
+            <div class="method-desc">
+              Transfer to our account and upload receipt
+            </div>
+          </div>
+        </div>
+        <div class="payment-method" onclick="selectPayment(this)">
+          <div class="radio"></div>
+          <img
+            width="25"
+            height="25"
+            class="method-icon"
+            src="https://img.icons8.com/ios-filled/50/ff3d6b/topup-payment.png"
+            alt="topup-payment"
+          />
+          <div class="method-info">
+            <div class="method-name">Pay Online</div>
+            <div class="method-desc">Debit/Credit card via Paystack</div>
+          </div>
+        </div>
+
+        <div class="bank-details">
+          <div
+            style="
+              font-size: 12px;
+              font-weight: 700;
+              color: var(--pink);
+              margin-bottom: 8px;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+            "
+          >
+            Bank Details
+          </div>
+          <div class="bank-row">
+            <div class="key">Bank</div>
+            <div class="val">Guaranty Trust Bank</div>
+          </div>
+          <div class="bank-row">
+            <div class="key">Account Name</div>
+            <div class="val">Savour Restaurant Ltd</div>
+          </div>
+          <div class="bank-row">
+            <div class="key">Account Number</div>
+            <div class="val">0123456789</div>
+          </div>
+        </div>
+
+        <div style="padding: 0 20px 16px">
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: var(--gray);
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+              margin-bottom: 10px;
+            "
+          >
+            Upload Payment Receipt
+          </div>
+          <label class="upload-area" for="receipt-upload">
+            <img
+              src="https://img.icons8.com/fluency-systems-regular/48/attach.png"
+              alt="upload"
+            />
+            <p>Tap to upload receipt screenshot</p>
+            <p style="font-size: 11px; margin-top: 4px">JPG, PNG, PDF</p>
+            <input
+              type="file"
+              id="receipt-upload"
+              accept="image/*,.pdf"
+              onchange="handleReceiptUpload(this)"
+            />
+          </label>
+          <div
+            id="receipt-preview"
+            style="
+              display: none;
+              margin-top: 12px;
+              background: var(--pink-light);
+              border-radius: 12px;
+              padding: 12px 14px;
+              display: none;
+              align-items: center;
+              gap: 10px;
+            "
+          >
+            <img
+              src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+              style="width: 20px"
+            />
+            <span
+              id="receipt-name"
+              style="font-size: 13px; font-weight: 600; color: var(--pink)"
+            ></span>
+          </div>
+        </div>
+
+        <!-- Order Mini Summary -->
+        <div style="padding: 0 20px 16px">
+          <div class="summary-card">
+            <div
+              style="
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--gray);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 10px;
+              "
+            >
+              Order Summary
+            </div>
+            <div class="summary-row">
+              <div class="label">Subtotal</div>
+              <div class="val" id="pay-subtotal">₦0</div>
+            </div>
+            <div class="summary-row">
+              <div class="label">Delivery</div>
+              <div class="val">₦500</div>
+            </div>
+            <div class="summary-row total">
+              <div class="label">Total</div>
+              <div class="val" id="pay-total">₦0</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding: 0 20px 100px">
+          <button class="btn-full" onclick="confirmOrder()">
+            Confirm Payment
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== ORDER SUCCESS ========== -->
+    <div class="page" id="page-success">
+      <div class="success-screen">
+        <div class="success-icon">
+          <img
+            src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+            style="
+              filter: invert(27%) sepia(98%) saturate(2100%) hue-rotate(316deg);
+            "
+          />
+        </div>
+        <div class="success-title">Order Confirmed!</div>
+        <div class="success-sub">
+          Your order has been received and is being prepared. We'll notify you
+          when it's on the way.
+        </div>
+        <div
+          style="
+            background: var(--gray-light);
+            border-radius: 14px;
+            padding: 14px 20px;
+            width: 100%;
+            margin-bottom: 24px;
+          "
+        >
+          <div style="font-size: 12px; color: var(--gray); margin-bottom: 4px">
+            Order ID
+          </div>
+          <div style="font-size: 18px; font-weight: 700" id="success-order-id">
+            #SAV-0001
+          </div>
+        </div>
+        <button class="btn-full" onclick="showPage('page-tracking')">
+          Track Order
+        </button>
+        <div style="height: 12px"></div>
+        <button class="btn-outline" onclick="navTo('home')">
+          Back to Home
+        </button>
+      </div>
+    </div>
+
+    <!-- ========== TRACKING PAGE ========== -->
+    <div class="page" id="page-tracking">
+      <div class="top-bar">
+        <button class="top-bar-back" onclick="navTo('orders')">
+          <img
+            src="https://img.icons8.com/fluency-systems-regular/48/back.png"
+            alt="back"
+          />
+        </button>
+        <div class="top-bar-title">Track Order</div>
+        <div style="width: 38px"></div>
+      </div>
+      <div class="page-body">
+        <div class="track-header">
+          <div class="track-id">Order ID</div>
+          <div class="track-order" id="track-order-id">#SAV-0001</div>
+          <div class="track-eta">Estimated arrival: 30 – 45 minutes</div>
+        </div>
+
+        <div style="padding: 20px 20px 12px">
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: var(--gray);
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+            "
+          >
+            Order Status
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-left">
+              <div class="tl-dot done">
+                <img
+                  src="https://img.icons8.com/fluency-systems-regular/48/checkmark.png"
+                />
+              </div>
+              <div class="tl-line done"></div>
+            </div>
+            <div class="tl-right">
+              <div class="tl-title">Order Received</div>
+              <div class="tl-sub">Your order has been confirmed</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left">
+              <div class="tl-dot current"></div>
+              <div class="tl-line"></div>
+            </div>
+            <div class="tl-right">
+              <div class="tl-title" style="color: var(--pink)">
+                Preparing Your Order
+              </div>
+              <div class="tl-sub">Our kitchen is working on it</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left">
+              <div class="tl-dot"></div>
+              <div class="tl-line"></div>
+            </div>
+            <div class="tl-right">
+              <div class="tl-title gray">Ready for Pickup/Delivery</div>
+              <div class="tl-sub">Your order will be ready soon</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left">
+              <div class="tl-dot"></div>
+              <div class="tl-line"></div>
+            </div>
+            <div class="tl-right">
+              <div class="tl-title gray">Out for Delivery</div>
+              <div class="tl-sub">Rider is on the way</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left">
+              <div class="tl-dot"></div>
+            </div>
+            <div class="tl-right">
+              <div class="tl-title gray">Delivered</div>
+              <div class="tl-sub">Enjoy your meal!</div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="
+            margin: 0 20px 20px;
+            background: var(--gray-light);
+            border-radius: var(--radius);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+          "
+        >
+          <img
+            width="60"
+            height="60"
+            src="https://img.icons8.com/comic/100/ff3d6b/in-transit.png"
+            alt="in-transit"
+          />
+          <div>
+            <div style="font-size: 12px; color: var(--gray)">Your Rider</div>
+            <div style="font-size: 15px; font-weight: 700">Emmanuel K.</div>
+            <div style="font-size: 12px; color: var(--gray)">
+              ETA: 20 – 25 minutes
+            </div>
+          </div>
+          <button
+            style="
+              margin-left: auto;
+              background: var(--pink-light);
+              color: var(--pink);
+              border: none;
+              border-radius: 10px;
+              padding: 10px 14px;
+              font-weight: 700;
+              font-size: 13px;
+              cursor: pointer;
+            "
+          >
+            Call
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== ORDERS PAGE ========== -->
+    <div class="page" id="page-orders">
+      <div class="top-bar">
+        <div class="top-bar-title">My Orders</div>
+      </div>
+      <div class="page-body" id="orders-body">
+        <!-- Rendered by JS -->
+      </div>
+      <nav class="bottom-nav">
+        <div class="nav-item" onclick="navTo('home')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/parakeet-filled/48/ff3d6b/home.png"
+            alt="home"
+          />
+          <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="navTo('menu')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/restaurant-menu.png"
+            alt="restaurant-menu"
+          />
+          <span>Menu</span>
+        </div>
+        <div class="nav-item active" onclick="navTo('orders')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/order-completed.png"
+            alt="order-completed"
+          />
+          <span>Orders</span>
+        </div>
+        <div class="nav-item" onclick="navTo('cart')">
+          <img
+            width="48"
+            height="48"
+            src="https://img.icons8.com/pulsar-line/48/ff3d6b/add-shopping-cart.png"
+            alt="add-shopping-cart"
+          />
+          <span>Cart</span>
+          <div class="badge" id="orders-cart-badge" style="display: none">
+            0
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
